@@ -486,7 +486,7 @@ function createInitialState() {
       listChecks: parsed.listChecks ?? {},
       trackerDate: parsed.trackerDate || defaults.trackerDate,
     }
-  } catch (error) {
+  } catch {
     return defaults
   }
 }
@@ -704,19 +704,21 @@ function App() {
 
   const isTodayTrackerMissing = !isTrackerEntryFilled(state.trackerEntries[todayDate])
 
-  useEffect(() => {
-    if (!visibleDays.find((day) => day.key === expandedDay)) {
-      setExpandedDay(visibleDays[0]?.key ?? todayKey)
-    }
+  const resolvedExpandedDay = useMemo(() => {
+    if (visibleDays.find((day) => day.key === expandedDay)) return expandedDay
+    return visibleDays[0]?.key ?? todayKey
   }, [expandedDay, todayKey, visibleDays])
 
   useEffect(() => {
-    setSaveStatus('saving')
+    const savingTick = window.setTimeout(() => setSaveStatus('saving'), 0)
     const timeout = window.setTimeout(() => {
       window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state))
       setSaveStatus('saved')
     }, 500)
-    return () => window.clearTimeout(timeout)
+    return () => {
+      window.clearTimeout(savingTick)
+      window.clearTimeout(timeout)
+    }
   }, [state])
 
   useEffect(() => {
@@ -979,7 +981,7 @@ function App() {
                 visibleDays.map((day) => {
                   const dayTasks = state.weekTasks[day.key]
                   const { total, completed, percentage } = getDayProgress(dayTasks)
-                  const isExpanded = expandedDay === day.key
+                  const isExpanded = resolvedExpandedDay === day.key
                   return (
                     <article key={day.key} className="overflow-hidden rounded-2xl border border-[#dfd1bf] bg-[#fffaf3]">
                       <button
