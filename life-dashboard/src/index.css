@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+:root {
+  font-family: 'Lora', Georgia, serif;
+  color: #4c3a2c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #f7f0e6, #ede4d6, #e8dfd0);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+summary {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+p,
+li,
+label,
+input,
+textarea,
+button,
+span,
+code {
+  font-family: 'Lora', Georgia, serif;
+}
